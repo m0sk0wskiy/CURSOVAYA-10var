@@ -21,4 +21,16 @@ int main() {
     SetConsoleCP(65001);
     return 0;
 }
+int toMinutes(int h, int m) {
+    return h * 60 + m;
+}
+
+int getTimeDiff(Event first, Event current) {
+    int t1 = toMinutes(first.h, first.m);
+    int t2 = toMinutes(current.h, current.m);
+    if (t2 >= t1) {
+        return t2 - t1;
+    }
+    return (1440 - t1) + t2;
+}
 
