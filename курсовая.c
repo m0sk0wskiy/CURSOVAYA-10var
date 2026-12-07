@@ -33,4 +33,20 @@ int getTimeDiff(Event first, Event current) {
     }
     return (1440 - t1) + t2;
 }
+int readEvent(FILE* in, Event* ev) {
+    char line[256];
+    while (fgets(line, sizeof(line), in) != NULL) {
+        if (line[0] == '\n' || line[0] == '\r') continue;
 
+        int parsed = sscanf(line, "%d:%d %63s %d %d",
+            &ev->h, &ev->m, ev->node, &ev->requests, &ev->errors);
+
+        if (parsed == 5 &&
+            ev->h >= 0 && ev->h <= 23 &&
+            ev->m >= 0 && ev->m <= 59 &&
+            ev->requests >= 0 && ev->errors >= 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
