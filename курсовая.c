@@ -66,6 +66,23 @@ int shouldArchive(const Event buffer[], int count, int maxEvents) {
 int isDuplicate(Event a, Event b) {
     return (strcmp(a.node, b.node) == 0) && (a.requests == b.requests);
 }
+int filterDuplicates(const Event buffer[], int count, Event archiveBuffer[]) {
+    int archiveCount = 0;
+
+    for (int i = 0; i < count; i++) {
+        int duplicateFound = 0;
+        for (int j = 0; j < archiveCount; j++) {
+            if (isDuplicate(buffer[i], archiveBuffer[j])) {
+                duplicateFound = 1;
+                break;
+            }
+        }
+        if (!duplicateFound) {
+            archiveBuffer[archiveCount++] = buffer[i];
+        }
+    }
+    return archiveCount;
+}
 
 
 
