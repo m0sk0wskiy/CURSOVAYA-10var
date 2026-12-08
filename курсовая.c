@@ -50,3 +50,9 @@ int readEvent(FILE* in, Event* ev) {
     }
     return 0;
 }
+int shouldArchive(const Event buffer[], int count, int maxEvents) {
+    if (count == 0) return 0;
+    int fillCond = (count >= (int)(maxEvents * ARCHIVE_FILL_RATIO));
+    return fillCond;
+}
+
