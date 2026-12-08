@@ -55,4 +55,13 @@ int shouldArchive(const Event buffer[], int count, int maxEvents) {
     int fillCond = (count >= (int)(maxEvents * ARCHIVE_FILL_RATIO));
     return fillCond;
 }
+int shouldArchive(const Event buffer[], int count, int maxEvents) {
+    if (count == 0) return 0;
+
+    int fillCond = (count >= (int)(maxEvents * ARCHIVE_FILL_RATIO));
+    int timeCond = (getTimeDiff(buffer[0], buffer[count - 1]) >= TIME_LIMIT_MINUTES);
+
+    return timeCond || fillCond;
+}
+
 
