@@ -63,5 +63,9 @@ int shouldArchive(const Event buffer[], int count, int maxEvents) {
 
     return timeCond || fillCond;
 }
+int isDuplicate(Event a, Event b) {
+    return (strcmp(a.node, b.node) == 0) && (a.requests == b.requests);
+}
+
 
 
