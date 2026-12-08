@@ -83,6 +83,21 @@ int filterDuplicates(const Event buffer[], int count, Event archiveBuffer[]) {
     }
     return archiveCount;
 }
+int writeArchive(const char* filename, const Event archiveBuffer[], int archiveCount) {
+    if (archiveCount == 0) return 0;
+
+    FILE* out = fopen(filename, "a");
+    if (!out) return -1;
+
+    for (int i = 0; i < archiveCount; i++) {
+        fprintf(out, "%02d:%02d %s %d %d\n",
+            archiveBuffer[i].h, archiveBuffer[i].m,
+            archiveBuffer[i].node, archiveBuffer[i].requests,
+            archiveBuffer[i].errors);
+    }
+    fclose(out);
+    return archiveCount;
+}
 
 
 
