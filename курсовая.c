@@ -98,6 +98,23 @@ int writeArchive(const char* filename, const Event archiveBuffer[], int archiveC
     fclose(out);
     return archiveCount;
 }
+void processBuffer(Event buffer[], int* count, const char* archiveFile,
+    int* totalBeforeFilter, int* totalDuplicates, int* totalArchived) {
+    if (*count == 0) return;
+
+    Event archiveBuffer[MAX_EVENTS];
+    *totalBeforeFilter += *count;
+
+    int cleanCount = filterDuplicates(buffer, *count, archiveBuffer);
+    *totalDuplicates += (*count - cleanCount);
+
+    int written = writeArchive(archiveFile, archiveBuffer, cleanCount);
+    if (written > 0) {
+        *totalArchived += written;
+    }
+
+    *count = 0;
+}
 
 
 
