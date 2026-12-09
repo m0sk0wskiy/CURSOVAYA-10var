@@ -160,6 +160,11 @@ if (count > 0) {
     processBuffer(buffer, &count, archiveFile,
         &totalBeforeFilter, &totalDuplicates, &totalArchived);
 }
+printf("=== Отчет по архивации (Вариант 10) ===\n");
+printf("Получено сообщений: %d\n", totalReceived);
+printf("Записей до фильтрации: %d\n", totalBeforeFilter);
+printf("Удалено дубликатов: %d\n", totalDuplicates);
+printf("Записано в архив: %d\n", totalArchived);
 
 
 
