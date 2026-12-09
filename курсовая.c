@@ -115,6 +115,34 @@ void processBuffer(Event buffer[], int* count, const char* archiveFile,
 
     *count = 0;
 }
+int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
+    const char* inputFile = "input.txt";
+    const char* archiveFile = "archive.txt";
+
+    FILE* in = fopen(inputFile, "r");
+    if (!in) {
+        printf("Ошибка: не удалось открыть входной файл %s\n", inputFile);
+        return 1;
+    }
+
+    FILE* clearOut = fopen(archiveFile, "w");
+    if (clearOut) fclose(clearOut);
+
+    Event buffer[MAX_EVENTS];
+    int count = 0;
+
+    int totalReceived = 0;
+    int totalBeforeFilter = 0;
+    int totalDuplicates = 0;
+    int totalArchived = 0;
+
+    fclose(in);
+    return 0;
+}
+
 
 
 
