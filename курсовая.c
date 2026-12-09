@@ -142,6 +142,25 @@ int main() {
     fclose(in);
     return 0;
 }
+Event current;
+while (readEvent(in, &current)) {
+    totalReceived++;
+
+    if (count < MAX_EVENTS) {
+        buffer[count++] = current;
+    }
+
+    if (shouldArchive(buffer, count, MAX_EVENTS)) {
+        processBuffer(buffer, &count, archiveFile,
+            &totalBeforeFilter, &totalDuplicates, &totalArchived);
+    }
+}
+
+if (count > 0) {
+    processBuffer(buffer, &count, archiveFile,
+        &totalBeforeFilter, &totalDuplicates, &totalArchived);
+}
+
 
 
 
