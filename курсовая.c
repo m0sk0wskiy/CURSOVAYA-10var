@@ -165,6 +165,26 @@ printf("Получено сообщений: %d\n", totalReceived);
 printf("Записей до фильтрации: %d\n", totalBeforeFilter);
 printf("Удалено дубликатов: %d\n", totalDuplicates);
 printf("Записано в архив: %d\n", totalArchived);
+void ensureInputFileExists(const char* filename) {
+    FILE* check = fopen(filename, "r");
+    if (check) {
+        fclose(check);
+        return;
+    }
+
+    FILE* create = fopen(filename, "w");
+    if (create) {
+        fprintf(create, "10:00 proxy-eu-1 1500 2\n");
+        fprintf(create, "10:15 proxy-eu-1 1500 5\n");
+        fprintf(create, "10:30 proxy-us-2 2300 0\n");
+        fprintf(create, "11:05 proxy-eu-1 1800 1\n");
+        fprintf(create, "23:40 proxy-asia-1 900 3\n");
+        fprintf(create, "00:10 proxy-asia-1 900 4\n");
+        fprintf(create, "00:45 proxy-eu-1 2100 0\n");
+        fclose(create);
+        printf("Файл %s не был найден, поэтому создан автоматически с тестовыми данными.\n\n", filename);
+    }
+}
 
 
 
