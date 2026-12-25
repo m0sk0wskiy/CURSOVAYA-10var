@@ -17,6 +17,74 @@ typedef struct {
     int errors;
 } Event;
 
+// Объявления (прототипы) функций, используемых в программе
+int toMinutes(int h, int m);
+int getTimeDiff(Event first, Event current);
+int readEvent(FILE* in, Event* ev);
+int shouldArchive(const Event buffer[], int count, int maxEvents);
+int isDuplicate(Event a, Event b);
+int filterDuplicates(const Event buffer[], int count, Event archiveBuffer[]);
+int writeArchive(const char* filename, const Event archiveBuffer[], int archiveCount);
+void processBuffer(Event buffer[], int* count, const char* archiveFile,
+    int* totalBeforeFilter, int* totalDuplicates, int* totalArchived);
+void ensureInputFileExists(const char* filename);
+
+int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
+    const char* inputFile = "input.txt";
+    const char* archiveFile = "archive.txt";
+
+    ensureInputFileExists(inputFile);
+
+    FILE* in = fopen(inputFile, "r");
+    if (!in) {
+        printf("Ошибка: не удалось открыть входной файл %s\n", inputFile);
+        return 1;
+    }
+
+    FILE* clearOut = fopen(archiveFile, "w");
+    if (clearOut) fclose(clearOut);
+
+    Event buffer[MAX_EVENTS];
+    int count = 0;
+
+    int totalReceived = 0;
+    int totalBeforeFilter = 0;
+    int totalDuplicates = 0;
+    int totalArchived = 0;
+
+    Event current;
+    while (readEvent(in, &current)) {
+        totalReceived++;
+
+        if (count < MAX_EVENTS) {
+            buffer[count++] = current;
+        }
+
+        if (shouldArchive(buffer, count, MAX_EVENTS)) {
+            processBuffer(buffer, &count, archiveFile,
+                &totalBeforeFilter, &totalDuplicates, &totalArchived);
+        }
+    }
+
+    if (count > 0) {
+        processBuffer(buffer, &count, archiveFile,
+            &totalBeforeFilter, &totalDuplicates, &totalArchived);
+    }
+
+    fclose(in);
+
+    printf("=== Отчет по архивации (Вариант 10) ===\n");
+    printf("Получено сообщений: %d\n", totalReceived);
+    printf("Записей до фильтрации: %d\n", totalBeforeFilter);
+    printf("Удалено дубликатов: %d\n", totalDuplicates);
+    printf("Записано в архив: %d\n", totalArchived);
+
+    return 0;
+}
+
 // Перевод времени в минуты с начала суток
 int toMinutes(int h, int m) {
     return h * 60 + m;
@@ -141,62 +209,6 @@ void ensureInputFileExists(const char* filename) {
         fclose(create);
         printf("Файл %s не был найден, поэтому создан автоматически с тестовыми данными.\n\n", filename);
     }
-}
-
-int main() {
-    SetConsoleOutputCP(65001);
-    SetConsoleCP(65001);
-
-    const char* inputFile = "input.txt";
-    const char* archiveFile = "archive.txt";
-
-    ensureInputFileExists(inputFile);
-
-    FILE* in = fopen(inputFile, "r");
-    if (!in) {
-        printf("Ошибка: не удалось открыть входной файл %s\n", inputFile);
-        return 1;
-    }
-
-    FILE* clearOut = fopen(archiveFile, "w");
-    if (clearOut) fclose(clearOut);
-
-    Event buffer[MAX_EVENTS];
-    int count = 0;
-
-    int totalReceived = 0;
-    int totalBeforeFilter = 0;
-    int totalDuplicates = 0;
-    int totalArchived = 0;
-
-    Event current;
-    while (readEvent(in, &current)) {
-        totalReceived++;
-
-        if (count < MAX_EVENTS) {
-            buffer[count++] = current;
-        }
-
-        if (shouldArchive(buffer, count, MAX_EVENTS)) {
-            processBuffer(buffer, &count, archiveFile,
-                &totalBeforeFilter, &totalDuplicates, &totalArchived);
-        }
-    }
-
-    if (count > 0) {
-        processBuffer(buffer, &count, archiveFile,
-            &totalBeforeFilter, &totalDuplicates, &totalArchived);
-    }
-
-    fclose(in);
-
-    printf("=== Отчет по архивации (Вариант 10) ===\n");
-    printf("Получено сообщений: %d\n", totalReceived);
-    printf("Записей до фильтрации: %d\n", totalBeforeFilter);
-    printf("Удалено дубликатов: %d\n", totalDuplicates);
-    printf("Записано в архив: %d\n", totalArchived);
-
-    return 0;
 }
 
 
