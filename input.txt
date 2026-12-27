@@ -1,0 +1,7 @@
+10:00 proxy-eu-1 1500 2
+10:15 proxy-eu-1 1500 5
+10:30 proxy-us-2 2300 0
+11:05 proxy-eu-1 1800 1
+23:40 proxy-asia-1 900 3
+00:10 proxy-asia-1 900 4
+00:45 proxy-eu-1 2100 0
